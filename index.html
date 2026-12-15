@@ -571,7 +571,10 @@ function baixarPdf(r){
     doc.setFontSize(size);
     doc.setTextColor(color[0], color[1], color[2]);
     var parts = doc.splitTextToSize(txt, 170);
-    parts.forEach(function(part){ doc.text(part, 20, y); y += size*0.45; });
+    parts.forEach(function(part){
+      if(y > 278){ doc.addPage(); y = 18; }
+      doc.text(part, 20, y); y += size*0.45;
+    });
     y += (gap || 2);
   }
   function center(txt, size, bold, color, gap){
@@ -587,7 +590,7 @@ function baixarPdf(r){
   line(state.clinic || "Sua cl\u00ednica", 16, true, [8,35,52], 1);
   if(state.owner) line("Respons\u00e1vel: " + state.owner, 11, false, [85,85,85], 4);
   center(fmt(r.overall) + " / 5 \u2014 " + pct + "% do padr\u00e3o premium", 20, true, [8,35,52], 2);
-  center(band.label + " \u2014 " + band.desc, 12, true, [60,60,60], 8);
+  center(band.label.replace(/^[^A-Z]+/, "") + " \u2014 " + band.desc, 12, true, [60,60,60], 8);
   line("Nota por \u00e1rea", 14, true, [8,35,52], 3);
   AREAS.forEach(function(a,i){
     line(a.name + " \u2014 " + fmt(r.areaScores[i]) + " / 5", 12, false, [26,26,26], 2);
