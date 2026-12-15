@@ -162,7 +162,7 @@
   <header class="brand">
     <div class="kicker">NeuroBranding HOF &nbsp;•&nbsp; Efeito Premium</div>
     <h1>R-X <span class="gold">Método Efeito Premium</span></h1>
-    <div class="sub">Diagnóstico estratégico da clínica — onde o paciente escapa, e por onde começar a fechar o vazamento.</div>
+    
     <div class="rule"></div>
   </header>
 
@@ -174,18 +174,18 @@
     <label class="field"><span>Nome da dona / responsável</span>
       <input type="text" id="owner" placeholder="Ex.: Dra. Ana" autocomplete="off">
     </label>
-    <p style="color:var(--muted)">São <b style="color:var(--text)">25 perguntas em 5 áreas</b> — posicionamento, marketing, vendas, experiência e gestão. Em cada uma, dê uma nota de <b style="color:var(--text)">0 a 5</b> para a realidade de hoje. Leva cerca de <b style="color:var(--text)">3 minutos</b> e o resultado sai na hora, com gráfico e próximos passos.</p>
+    <p style="color:var(--muted)"><b style="color:var(--text)">25 perguntas.</b> Nota de <b style="color:var(--text)">0 a 5</b> em cada uma. Resultado na hora.</p>
     <div class="anchors">
-      <div class="anchor"><b>0</b><small>não existe /<br>nunca acontece</small></div>
+      <div class="anchor"><b>0</b><small>nunca</small></div>
       <div class="anchor"><b>1</b><small>raramente</small></div>
-      <div class="anchor"><b>2</b><small>às vezes,<br>no improviso</small></div>
-      <div class="anchor"><b>3</b><small>frequentemente,<br>sem padrão</small></div>
-      <div class="anchor"><b>4</b><small>quase sempre,<br>com padrão</small></div>
-      <div class="anchor"><b>5</b><small>sempre,<br>padrão excelente</small></div>
+      <div class="anchor"><b>2</b><small>às vezes</small></div>
+      <div class="anchor"><b>3</b><small>frequentemente</small></div>
+      <div class="anchor"><b>4</b><small>quase sempre</small></div>
+      <div class="anchor"><b>5</b><small>sempre</small></div>
     </div>
-    <p style="color:var(--muted);margin-bottom:20px">Seja honesta: o raio-x só ajuda se mostrar a clínica como ela é, não como a gente queria que fosse.</p>
+    
     <button class="btn primary big" id="btn-start">Começar o R-X</button>
-    <div class="privacy">Suas respostas servem só para este diagnóstico.</div>
+    
   </section>
 
   <!-- ============ QUESTIONÁRIO ============ -->
@@ -198,7 +198,7 @@
     <div class="dots" id="dots"></div>
     <div class="card">
       <h2 class="area-title serif" id="area-title"></h2>
-      <p class="area-desc" id="area-desc"></p>
+      
       <div id="questions"></div>
       <div class="area-partial" id="area-partial"></div>
       <div class="warn" id="warn"></div>
@@ -207,7 +207,7 @@
         <button class="btn primary" id="btn-next">Avançar →</button>
       </div>
     </div>
-    <div class="privacy">0 = não existe/nunca &nbsp;•&nbsp; 1 = raramente &nbsp;•&nbsp; 2 = às vezes, no improviso &nbsp;•&nbsp; 3 = frequentemente, sem padrão &nbsp;•&nbsp; 4 = quase sempre, com padrão &nbsp;•&nbsp; 5 = sempre, padrão excelente</div>
+    
   </section>
 
   <!-- ============ RESULTADO ============ -->
@@ -442,7 +442,7 @@ function updateProgress(){
 function renderArea(){
   var area = AREAS[state.area];
   $("area-title").textContent = area.name;
-  $("area-desc").textContent = area.desc;
+  
   $("warn").textContent = "";
   var box = $("questions"); box.innerHTML = "";
   area.questions.forEach(function(q, qi){
@@ -473,7 +473,7 @@ function renderArea(){
     }
     div.appendChild(scale);
     var ends = document.createElement("div"); ends.className = "scale-ends";
-    ends.innerHTML = "<span>0 — não existe / nunca</span><span>2 — às vezes, no improviso</span><span>5 — sempre, excelente</span>";
+    ends.innerHTML = "<span>0 — nunca</span><span>5 — sempre</span>";
     div.appendChild(ends);
     box.appendChild(div);
   });
@@ -488,9 +488,9 @@ function renderPartial(){
   if(done.length === 5){
     var avg = done.reduce(function(a,b){return a+b;},0)/5;
     var band = bandFor(avg*20);
-    el.innerHTML = "Nota desta área: <b>" + fmt(avg) + " / 5</b> &nbsp;•&nbsp; " + band.label + " — " + band.desc;
+    el.innerHTML = "Nota desta área: <b>" + fmt(avg) + " / 5</b>";
   } else {
-    el.textContent = "Faltam " + (5-done.length) + " pergunta(s) nesta área para fechar a nota dela.";
+    el.textContent = "Faltam " + (5-done.length) + " pergunta(s) nesta área.";
   }
 }
 function missingInArea(){
@@ -693,7 +693,7 @@ function init(){
     var missing = missingInArea();
     if(missing.length){
       missing.forEach(function(idx){ $("q-" + idx).classList.add("missing"); });
-      $("warn").textContent = "Faltam " + missing.length + " pergunta(s) nesta área — o resultado só é honesto com todas respondidas.";
+      $("warn").textContent = "Faltam " + missing.length + " pergunta(s) nesta área.";
       $("q-" + missing[0]).scrollIntoView({behavior:"smooth", block:"center"});
       return;
     }
