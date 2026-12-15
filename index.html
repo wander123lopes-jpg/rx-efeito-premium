@@ -558,6 +558,41 @@ function summaryText(r){
   return lines.join("\n");
 }
 
+
+function escHtml(t){ return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function buildPdfHtml(r){
+  var pct = Math.round(r.overall*20);
+  var band = bandFor(pct);
+  var weak = AREAS[r.weakest], strong = AREAS[r.strongest];
+  var rows = AREAS.map(function(a,i){
+    return "<tr><td style='padding:8px 10px;border-bottom:1px solid #ddd'>" + escHtml(a.name) + "</td>" +
+      "<td style='padding:8px 10px;border-bottom:1px solid #ddd;text-align:right'><b>" + fmt(r.areaScores[i]) + " / 5</b></td></tr>";
+  }).join("");
+  var actions = (weak.actions||[]).map(function(a){ return "<li style='margin-bottom:6px'>" + escHtml(a) + "</li>"; }).join("");
+  return "<html><head><meta charset='utf-8'></head>" +
+  "<body style='font-family:Georgia,serif;color:#1a1a1a;margin:40px'>" +
+  "<div style='text-align:center;letter-spacing:3px;font-size:11px;color:#897558'>NEUROBRANDING HOF \u2022 EFEITO PREMIUM</div>" +
+  "<h1 style='text-align:center;color:#082334;margin:10px 0 4px'>R-X M\u00e9todo Efeito Premium</h1>" +
+  "<div style='text-align:center;color:#555;margin-bottom:24px'>Diagn\u00f3stico estrat\u00e9gico da cl\u00ednica</div>" +
+  "<h2 style='color:#082334;margin-bottom:2px'>" + escHtml(state.clinic || "Sua cl\u00ednica") + "</h2>" +
+  (state.owner ? "<div style='color:#555'>Respons\u00e1vel: " + escHtml(state.owner) + "</div>" : "") +
+  "<div style='text-align:center;margin:24px 0'><span style='font-size:44px;color:#082334'><b>" + fmt(r.overall) + "</b></span> <span style='color:#555'>/ 5 \u2014 " + pct + "% do padr\u00e3o premium</span>" +
+  "<div style='margin-top:6px'><b>" + escHtml(band.label) + "</b> \u2014 " + escHtml(band.desc) + "</div></div>" +
+  "<h3 style='color:#082334'>Nota por \u00e1rea</h3>" +
+  "<table style='width:100%;border-collapse:collapse;font-size:14px'>" + rows + "</table>" +
+  "<h3 style='color:#5B1E2D;margin-top:24px'>Maior vazamento</h3>" +
+  "<p><b>" + escHtml(weak.name) + " \u2014 " + fmt(r.areaScores[r.weakest]) + " / 5.</b> \u00c9 aqui que a cl\u00ednica mais perde paciente e dinheiro hoje.</p>" +
+  "<h3 style='color:#0A3D4A'>Ponto mais forte</h3>" +
+  "<p><b>" + escHtml(strong.name) + " \u2014 " + fmt(r.areaScores[r.strongest]) + " / 5.</b> Base para apoiar o resto enquanto o vazamento fecha.</p>" +
+  "<h3 style='color:#082334'>Leitura do resultado</h3><p>" + escHtml(READINGS[band.key]) + "</p>" +
+  "<h3 style='color:#082334'>Solu\u00e7\u00e3o recomendada</h3>" +
+  "<p><b>" + escHtml(weak.offer.title) + ".</b> " + escHtml(weak.offer.text) + "</p>" +
+  (actions ? "<h3 style='color:#082334'>Primeiros passos \u2014 esta semana</h3><ol>" + actions + "</ol>" : "") +
+  "<p style='text-align:center;font-style:italic;color:#897558;margin-top:32px'>\u201cVoc\u00ea entrega mais. N\u00e3o vende por menos.\u201d</p>" +
+  "<p style='text-align:center;color:#555;font-size:13px'>Wander Lopes \u2022 @neurobrandinghof \u2022 WhatsApp +55 61 99662-7541</p>" +
+  "</body></html>";
+}
+
 /* ================= ENVIO PARA O CRM (Google Sheets via Apps Script) ================= */
 function buildCrmPayload(r){
   var pct = Math.round(r.overall*20);
@@ -580,7 +615,8 @@ function buildCrmPayload(r){
     maiorVazamento: AREAS[r.weakest].name,
     pontoForte: AREAS[r.strongest].name,
     ofertaRecomendada: AREAS[r.weakest].offer.title,
-    respostas: state.answers.slice()
+    respostas: state.answers.slice(),
+    pdfHtml: buildPdfHtml(r)
   };
 }
 function sendToCrm(r){
@@ -590,7 +626,7 @@ function sendToCrm(r){
      se as respostas mudarem (revisar), envia de novo */
   var signature = state.clinic + "|" + state.answers.join(",");
   if(state.crmSentSignature === signature){
-    if(status) status.textContent = "Respostas registradas ✓";
+    if(status) status.textContent = "Respostas registradas e PDF salvo no Drive ✓";
     return;
   }
   if(status) status.textContent = "Registrando respostas…";
@@ -604,7 +640,7 @@ function sendToCrm(r){
     body: JSON.stringify(buildCrmPayload(r))
   }).then(function(){
     state.crmSentSignature = signature;
-    if(status) status.textContent = "Respostas registradas ✓";
+    if(status) status.textContent = "Respostas registradas e PDF salvo no Drive ✓";
   }).catch(function(){
     if(status) status.textContent = "Não consegui registrar agora (sem internet?) — use o botão Copiar resumo.";
   });
