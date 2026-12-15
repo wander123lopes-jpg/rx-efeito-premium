@@ -592,7 +592,37 @@ function baixarPdf(r){
   AREAS.forEach(function(a,i){
     line(a.name + " \u2014 " + fmt(r.areaScores[i]) + " / 5", 12, false, [26,26,26], 2);
   });
-  y += 4;
+  y += 2;
+  line("O mapa da cl\u00ednica", 14, true, [8,35,52], 2);
+  (function(){
+    var cx = 105, cy = y + 34, R = 30;
+    function pt(i, v){
+      var ang = -Math.PI/2 + i * 2*Math.PI/5;
+      return [cx + R*(v/5)*Math.cos(ang), cy + R*(v/5)*Math.sin(ang)];
+    }
+    doc.setDrawColor(190,190,190); doc.setLineWidth(0.2);
+    for(var ring=1; ring<=5; ring++){
+      for(var i=0;i<5;i++){
+        var a1=pt(i,ring), a2=pt((i+1)%5,ring);
+        doc.line(a1[0],a1[1],a2[0],a2[1]);
+      }
+    }
+    for(var i=0;i<5;i++){ var e=pt(i,5); doc.line(cx,cy,e[0],e[1]); }
+    var pts = AREAS.map(function(a,i){ return pt(i, r.areaScores[i]); });
+    doc.setDrawColor(212,175,55); doc.setFillColor(212,175,55); doc.setLineWidth(0.6);
+    if(doc.setGState && doc.GState){ try{ doc.setGState(new doc.GState({opacity:0.35})); }catch(e){} }
+    var rel = [];
+    for(var i=1;i<5;i++) rel.push([pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]]);
+    rel.push([pts[0][0]-pts[4][0], pts[0][1]-pts[4][1]]);
+    doc.lines(rel, pts[0][0], pts[0][1], [1,1], "DF", true);
+    if(doc.setGState && doc.GState){ try{ doc.setGState(new doc.GState({opacity:1})); }catch(e){} }
+    doc.setFont("times","bold"); doc.setFontSize(9); doc.setTextColor(8,35,52);
+    AREAS.forEach(function(a,i){
+      var lp = pt(i, 5.9);
+      doc.text(a.short + " " + fmt(r.areaScores[i]), lp[0], lp[1], {align:"center"});
+    });
+    y = cy + R + 12;
+  })();
   line("Maior vazamento", 14, true, [91,30,45], 2);
   line(weak.name + " \u2014 " + fmt(r.areaScores[r.weakest]) + " / 5. \u00c9 aqui que a cl\u00ednica mais perde paciente e dinheiro hoje.", 12, false, [26,26,26], 5);
   line("Ponto mais forte", 14, true, [10,61,74], 2);
@@ -600,7 +630,17 @@ function baixarPdf(r){
   line("Leitura do resultado", 14, true, [8,35,52], 2);
   line(READINGS[band.key], 12, false, [26,26,26], 5);
   line("Solu\u00e7\u00e3o recomendada", 14, true, [8,35,52], 2);
-  line(weak.offer.title + ". " + weak.offer.text, 12, false, [26,26,26], 5);
+  line(weak.offer.title + ". " + weak.offer.text, 12, false, [26,26,26], 3);
+  (weak.offer.bullets||[]).forEach(function(b){ line("\u2022  " + b, 12, false, [60,60,60], 2); });
+  y += 3;
+  var second = r.order[1];
+  if(second !== undefined && r.areaScores[second] < 3){
+    var o2 = AREAS[second].offer;
+    line("E logo em seguida", 14, true, [8,35,52], 2);
+    line(o2.title + ". " + o2.text, 12, false, [26,26,26], 3);
+    (o2.bullets||[]).forEach(function(b){ line("\u2022  " + b, 12, false, [60,60,60], 2); });
+    y += 3;
+  }
   if(weak.actions && weak.actions.length){
     line("Primeiros passos \u2014 esta semana", 14, true, [8,35,52], 2);
     weak.actions.forEach(function(a,i){ line((i+1) + ". " + a, 12, false, [26,26,26], 2); });
