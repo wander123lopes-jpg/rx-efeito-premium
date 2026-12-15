@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R-X Método Efeito Premium — Diagnóstico Estratégico da Clínica</title>
+<meta name="description" content="Raio-X estratégico da clínica em 5 áreas: posicionamento, marketing, vendas, experiência e gestão. Resultado automático com gráfico e próximos passos.">
+<style>
+  :root{
+    --bg:#010206; --bg2:#050E16; --bg3:#082334;
+    --gold:#D4AF37; --oldgold:#C5A25B;
+    --text:#F4EFE6; --muted:#B9C2C9; --faint:#7E8B94;
+    --card:rgba(8,35,52,.55); --line:rgba(197,162,91,.35);
+    --red:#E05252; --orange:#E8913A; --yellow:#D4AF37; --green:#4CAF7D;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(1100px 550px at 50% -10%, rgba(14,74,100,.55), transparent 65%),
+      radial-gradient(800px 450px at 90% 110%, rgba(91,30,45,.28), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+    background-attachment:fixed;
+    color:var(--text); min-height:100vh; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  header.brand{text-align:center;padding:18px 0 6px}
+  .brand .kicker{letter-spacing:.34em;font-size:11px;color:var(--oldgold);text-transform:uppercase}
+  .brand h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(30px,6vw,46px);line-height:1.12;margin:10px 0 6px}
+  .brand h1 .gold{color:var(--gold)}
+  .brand .sub{color:var(--muted);font-size:15px}
+  .rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;backdrop-filter:blur(4px)}
+  .hidden{display:none!important}
+  label.field{display:block;margin-bottom:16px}
+  label.field span{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--oldgold);margin-bottom:7px}
+  input[type=text]{
+    width:100%;padding:14px 16px;font-size:17px;color:var(--text);
+    background:rgba(1,2,6,.65);border:1px solid var(--line);border-radius:12px;outline:none;
+  }
+  input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+  input[type=text]::placeholder{color:var(--faint)}
+  .anchors{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .anchor{flex:1 1 105px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(1,2,6,.4);text-align:center}
+  .anchor b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--gold)}
+  .anchor small{color:var(--muted);font-size:13px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px 26px;font-size:16px;font-weight:600;border-radius:12px;cursor:pointer;
+    border:1px solid var(--line);background:rgba(8,35,52,.7);color:var(--text);
+    text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:linear-gradient(180deg,#E7C766,var(--gold));color:#1A1405;border-color:#E7C766;box-shadow:0 8px 26px rgba(212,175,55,.28)}
+  .btn.primary:hover{box-shadow:0 10px 32px rgba(212,175,55,.4)}
+  .btn.whats{background:linear-gradient(180deg,#2FBF71,#1FA855);color:#04150B;border-color:#2FBF71}
+  .btn.ghost{background:transparent}
+  .btn.big{width:100%;padding:17px 26px;font-size:17px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .privacy{text-align:center;color:var(--faint);font-size:12.5px;margin-top:18px}
+  /* progresso */
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px;flex-wrap:wrap}
+  .progress-head .step{color:var(--oldgold);letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+  .progress-head .pct{color:var(--muted);font-size:13px}
+  .track{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(197,162,91,.25)}
+  .track > div{height:100%;background:linear-gradient(90deg,var(--oldgold),var(--gold));border-radius:99px;transition:width .35s ease}
+  .dots{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}
+  .dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--oldgold);background:transparent}
+  .dot.done{background:var(--gold)}
+  .dot.now{box-shadow:0 0 0 4px rgba(212,175,55,.2);background:var(--gold)}
+  .area-title{font-family:Georgia,serif;font-size:clamp(23px,4.4vw,31px);font-weight:600;margin:14px 0 4px}
+  .area-desc{color:var(--muted);margin-bottom:8px}
+  .q{padding:20px 0;border-bottom:1px solid rgba(197,162,91,.16)}
+  .q:last-of-type{border-bottom:none}
+  .q .qtext{font-size:17.5px;margin-bottom:13px}
+  .q .qnum{color:var(--oldgold);font-family:Georgia,serif;margin-right:8px}
+  .q.missing{background:rgba(224,82,82,.07);border-radius:12px;padding-left:12px;padding-right:12px;outline:1px solid rgba(224,82,82,.45)}
+  .scale{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .scale button{
+    padding:16px 0;font-size:19px;font-weight:600;border-radius:10px;cursor:pointer;
+    background:rgba(1,2,6,.6);color:var(--muted);border:1px solid rgba(197,162,91,.3);
+    transition:all .1s ease;
+  }
+  .scale button:hover{border-color:var(--gold);color:var(--text)}
+  .scale button.sel{background:linear-gradient(180deg,#E7C766,var(--gold));color:#1A1405;border-color:#E7C766;box-shadow:0 5px 18px rgba(212,175,55,.35)}
+  .scale-ends{display:flex;justify-content:space-between;color:var(--faint);font-size:12px;margin-top:7px}
+  .area-partial{
+    margin-top:20px;padding:16px 18px;border-radius:12px;text-align:center;
+    border:1px dashed var(--line);color:var(--muted);background:rgba(1,2,6,.35)
+  }
+  .area-partial b{color:var(--gold);font-family:Georgia,serif;font-size:22px}
+  .nav{display:flex;gap:12px;margin-top:24px}
+  .nav .btn{flex:1}
+  .warn{color:#F0A3A3;text-align:center;margin-top:14px;font-size:14.5px;min-height:21px}
+  /* resultado */
+  .result-head{text-align:center}
+  .result-head .clinic{font-family:Georgia,serif;font-size:clamp(22px,4.5vw,30px)}
+  .result-head .owner{color:var(--muted)}
+  .score-big{font-family:Georgia,serif;font-size:clamp(64px,14vw,96px);line-height:1;color:var(--gold);margin:16px 0 2px}
+  .score-big small{font-size:.38em;color:var(--oldgold)}
+  .score-pct{color:var(--muted);font-size:16px}
+  .pill{display:inline-block;padding:7px 18px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.05em;margin-top:14px;border:1px solid}
+  .pill.critico{color:#FFB3B3;border-color:var(--red);background:rgba(224,82,82,.13)}
+  .pill.atencao{color:#FFD2A8;border-color:var(--orange);background:rgba(232,145,58,.13)}
+  .pill.bom{color:#F3DE9C;border-color:var(--yellow);background:rgba(212,175,55,.13)}
+  .pill.excelente{color:#B9EACB;border-color:var(--green);background:rgba(76,175,125,.13)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  h3.sec{font-family:Georgia,serif;font-size:20px;font-weight:600;margin-bottom:14px;color:var(--text)}
+  h3.sec .gold{color:var(--gold)}
+  .radar-box{text-align:center}
+  .radar-box svg{max-width:100%;height:auto}
+  .bar-row{margin-bottom:15px}
+  .bar-row .bar-label{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px;gap:10px}
+  .bar-row .bar-label b{white-space:nowrap}
+  .bar-track{height:13px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;transition:width .6s ease}
+  .leak{border-color:rgba(224,82,82,.5)}
+  .leak .big-name{font-family:Georgia,serif;font-size:clamp(21px,4vw,27px);color:#FFB3B3}
+  .strong .big-name{font-family:Georgia,serif;font-size:clamp(21px,4vw,27px);color:#B9EACB}
+  .offer{border-color:var(--gold);background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(8,35,52,.55));margin-top:18px}
+  .offer .tag{letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:var(--oldgold)}
+  .offer h3{font-family:Georgia,serif;font-size:clamp(23px,4.6vw,31px);font-weight:600;margin:7px 0 10px}
+  .offer p{color:#E9E2D2}
+  .offer ul{margin:14px 0 4px 20px;color:var(--muted)}
+  .offer li{margin-bottom:7px}
+  .offer.secondary{border-color:var(--line);background:var(--card)}
+  .actions-list{margin-left:20px;color:#E9E2D2}
+  .actions-list li{margin-bottom:10px}
+  .reading{color:#E9E2D2;font-size:16.5px}
+  .cta-box{text-align:center;margin-top:18px}
+  .cta-box .btn{margin:5px}
+  .closing{font-family:Georgia,serif;font-style:italic;font-size:clamp(19px,4vw,24px);color:var(--gold);text-align:center;margin-top:26px}
+  .sig{text-align:center;color:var(--muted);margin-top:8px;font-size:14.5px}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#0B2A3D;color:var(--text);border:1px solid var(--gold);border-radius:12px;
+    padding:13px 20px;font-size:15px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;
+    box-shadow:0 14px 40px rgba(0,0,0,.55);max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media print{
+    body{background:#fff;color:#111}
+    header.brand,.no-print,.privacy{display:none!important}
+    .wrap{max-width:100%;padding:0}
+    .card{border:1px solid #C5A25B;background:#fff;color:#111;break-inside:avoid;margin-bottom:14px;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .reading,.offer p,.actions-list{color:#222}
+    .offer ul,.area-desc,.sig,.score-pct{color:#444}
+    .score-big{color:#8A6D1F}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <div class="kicker">NeuroBranding HOF &nbsp;•&nbsp; Efeito Premium</div>
+    <h1>R-X <span class="gold">Método Efeito Premium</span></h1>
+    <div class="sub">Diagnóstico estratégico da clínica — onde o paciente escapa, e por onde começar a fechar o vazamento.</div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- ============ TELA INICIAL ============ -->
+  <section id="screen-start" class="card">
+    <label class="field"><span>Nome da clínica</span>
+      <input type="text" id="clinic" placeholder="Ex.: Clínica Essence" autocomplete="off">
+    </label>
+    <label class="field"><span>Nome da dona / responsável</span>
+      <input type="text" id="owner" placeholder="Ex.: Dra. Ana" autocomplete="off">
+    </label>
+    <p style="color:var(--muted)">São <b style="color:var(--text)">25 perguntas em 5 áreas</b> — posicionamento, marketing, vendas, experiência e gestão. Em cada uma, dê uma nota de <b style="color:var(--text)">0 a 5</b> para a realidade de hoje. Leva cerca de <b style="color:var(--text)">3 minutos</b> e o resultado sai na hora, com gráfico e próximos passos.</p>
+    <div class="anchors">
+      <div class="anchor"><b>0</b><small>não existe /<br>nunca acontece</small></div>
+      <div class="anchor"><b>1</b><small>raramente</small></div>
+      <div class="anchor"><b>2</b><small>às vezes,<br>no improviso</small></div>
+      <div class="anchor"><b>3</b><small>frequentemente,<br>sem padrão</small></div>
+      <div class="anchor"><b>4</b><small>quase sempre,<br>com padrão</small></div>
+      <div class="anchor"><b>5</b><small>sempre,<br>padrão excelente</small></div>
+    </div>
+    <p style="color:var(--muted);margin-bottom:20px">Seja honesta: o raio-x só ajuda se mostrar a clínica como ela é, não como a gente queria que fosse.</p>
+    <button class="btn primary big" id="btn-start">Começar o R-X</button>
+    <div class="privacy">Suas respostas servem só para este diagnóstico.</div>
+  </section>
+
+  <!-- ============ QUESTIONÁRIO ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="progress-head">
+      <div class="step" id="step-label">Área 1 de 5</div>
+      <div class="pct" id="progress-pct">0 de 25 respondidas</div>
+    </div>
+    <div class="track"><div id="progress-bar" style="width:0%"></div></div>
+    <div class="dots" id="dots"></div>
+    <div class="card">
+      <h2 class="area-title serif" id="area-title"></h2>
+      <p class="area-desc" id="area-desc"></p>
+      <div id="questions"></div>
+      <div class="area-partial" id="area-partial"></div>
+      <div class="warn" id="warn"></div>
+      <div class="nav">
+        <button class="btn ghost" id="btn-prev">← Voltar</button>
+        <button class="btn primary" id="btn-next">Avançar →</button>
+      </div>
+    </div>
+    <div class="privacy">0 = não existe/nunca &nbsp;•&nbsp; 1 = raramente &nbsp;•&nbsp; 2 = às vezes, no improviso &nbsp;•&nbsp; 3 = frequentemente, sem padrão &nbsp;•&nbsp; 4 = quase sempre, com padrão &nbsp;•&nbsp; 5 = sempre, padrão excelente</div>
+  </section>
+
+  <!-- ============ RESULTADO ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="card result-head">
+      <div class="kicker" style="letter-spacing:.3em;font-size:11px;color:var(--oldgold);text-transform:uppercase">Resultado do R-X</div>
+      <div class="clinic serif" id="res-clinic"></div>
+      <div class="owner" id="res-owner"></div>
+      <div class="score-big"><span id="res-score">0,0</span><small> / 5</small></div>
+      <div class="score-pct" id="res-pct"></div>
+      <div><span class="pill" id="res-pill"></span></div>
+      <div class="privacy no-print" id="crm-status" style="margin-top:12px"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card radar-box">
+        <h3 class="sec">O mapa da <span class="gold">clínica</span></h3>
+        <div id="radar"></div>
+      </div>
+      <div class="card">
+        <h3 class="sec">Nota por <span class="gold">área</span></h3>
+        <div id="bars"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card leak">
+        <h3 class="sec">Seu maior vazamento</h3>
+        <div class="big-name" id="res-leak"></div>
+        <p style="color:var(--muted);margin-top:8px" id="res-leak-note"></p>
+      </div>
+      <div class="card strong">
+        <h3 class="sec">Seu ponto mais forte</h3>
+        <div class="big-name" id="res-strong"></div>
+        <p style="color:var(--muted);margin-top:8px" id="res-strong-note"></p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3 class="sec">Leitura do <span class="gold">resultado</span></h3>
+      <p class="reading" id="res-reading"></p>
+    </div>
+
+    <div id="offers"></div>
+
+    <div class="card" style="margin-top:18px">
+      <h3 class="sec">Primeiros passos — <span class="gold">esta semana</span></h3>
+      <ol class="actions-list" id="res-actions"></ol>
+    </div>
+
+    <div class="card cta-box">
+      <h3 class="sec" style="margin-bottom:6px">Próximo passo: diagnóstico estratégico <span class="gold">gratuito</span></h3>
+      <p style="color:var(--muted);margin-bottom:16px">30 minutos, presencial ou online, sem compromisso — para transformar esse raio-x em plano: o que fechar primeiro, em que ordem e com qual retorno esperado.</p>
+      <a class="btn whats big" id="btn-whats" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <div class="no-print" style="margin-top:10px">
+        <button class="btn" id="btn-copy">Copiar resumo</button>
+        <button class="btn" id="btn-print">Imprimir / PDF do resultado</button>
+        <button class="btn ghost" id="btn-review">Revisar respostas</button>
+        <button class="btn ghost" id="btn-new">Nova clínica</button>
+      </div>
+    </div>
+
+    <div class="closing">“Você entrega mais. Não vende por menos.”</div>
+    <div class="sig">Wander Lopes &nbsp;•&nbsp; @neurobrandinghof &nbsp;•&nbsp; WhatsApp +55 61 99662-7541</div>
+    <div class="privacy">Diagnóstico gerado na hora, a partir das suas respostas.</div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= CONFIGURAÇÃO DO CRM =================
+   CRM_ENDPOINT: cole aqui, entre as aspas, o link do app da Web
+   do Apps Script (termina com /exec). Enquanto estiver vazio,
+   o app NÃO envia nada e funciona 100% offline.
+   CRM_TOKEN: senha simples, igual à do Apps Script. Não mude
+   um sem mudar o outro. Passo a passo: GUIA-PUBLICACAO.md. */
+var CRM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzC0OR8ugcT26OFUIrEduLOUpArgtD45zIHwGuEzjd8onpOuWeZdXjRgNRLIEZZzFN0fw/exec";
+var CRM_TOKEN = "rx-8492513f6a85168f738edb801063a039";
+/* ================= DADOS (mesmas 25 perguntas e ações da planilha) ================= */
+var AREAS = [
+  { short:"Posicionamento", name:"1. Posicionamento e percepção de valor",
+    desc:"Preço se constrói pela percepção. Aqui a gente vê se a clínica é escolhida pelo valor — ou comparada pelo preço.",
+    questions:[
+      "Sua clínica é lembrada por um diferencial claro, e não só pelo preço?",
+      "Você consegue manter seu preço sem precisar dar desconto para fechar?",
+      "Suas promoções são raras e estratégicas, e não o motor da agenda?",
+      "Sua imagem (Instagram, recepção, materiais) combina com o preço que você cobra?",
+      "Você apresenta planos e continuidade de tratamento, e não só procedimentos avulsos?"
+    ],
+    actions:[
+      "Defina em uma frase quem você atende, o que rejeita e por que seu preço é o que é — e repita isso em todo canal.",
+      "Troque desconto por entrega: some valor ao plano (retorno, acompanhamento, garantia de processo) em vez de baixar preço.",
+      "Reveja Instagram, recepção e materiais: tudo precisa parecer do tamanho do preço que você cobra."
+    ],
+    offer:{ title:"Consultoria de Posicionamento Premium",
+      text:"Sair da guerra de preço e da dependência de promoção. A gente define quem a clínica atende, o que ela rejeita e por que o preço é o que é — para o paciente perceber valor antes de ouvir o número, e a promoção deixar de ser o motor da agenda.",
+      bullets:["Diferencial claro e repetido em todos os canais","Preço sustentado por percepção, sem desconto para fechar","Planos e continuidade no lugar de procedimento avulso"] } },
+  { short:"Marketing", name:"2. Marketing e reconhecimento de marca",
+    desc:"Quem não é lembrada, não é indicada. Aqui a gente vê se a marca trabalha por você — ou se a agenda depende de sorte.",
+    questions:[
+      "Sua clínica posta conteúdo com constância, toda semana, sem depender de inspiração?",
+      "Seu Instagram mostra autoridade e resultado, e não só antes/depois e promoção?",
+      "Você tem um fluxo previsível de novas pacientes chegando todo mês?",
+      "Pacientes antigas indicam sua clínica espontaneamente?",
+      "Se você parar de postar por 30 dias, a agenda continua enchendo?"
+    ],
+    actions:[
+      "Monte um calendário mínimo de conteúdo semanal focado em autoridade e desejo, não em promoção.",
+      "Crie um canal previsível de demanda local (anúncio direcionado + conteúdo para a sua região).",
+      "Transforme indicação em sistema: peça, facilite e agradeça cada indicação recebida."
+    ],
+    offer:{ title:"Reconhecimento de Marca e Demanda Previsível",
+      text:"Ser lembrada na sua região antes de ser procurada. Conteúdo com constância, autoridade em vez de promoção e um canal previsível de novas pacientes todo mês — para a agenda não depender de inspiração nem de sorte.",
+      bullets:["Calendário de conteúdo focado em autoridade e desejo","Demanda local direcionada, todo mês","Indicação transformada em sistema"] } },
+  { short:"Vendas", name:"3. Vendas e processo comercial",
+    desc:"Do primeiro “oi” no WhatsApp ao próximo passo marcado. Aqui a gente vê onde a paciente escapa no caminho.",
+    questions:[
+      "Quem chama no WhatsApp recebe resposta rápida e com condução, e não só preço?",
+      "Antes de falar preço, vocês investigam o que a paciente realmente quer mudar?",
+      "Vocês sabem responder 'está caro' e 'vou pensar' sem baixar o preço?",
+      "Toda paciente que não fechou recebe follow-up programado nos dias seguintes?",
+      "Vocês registram quantas avaliações viram procedimento (taxa de conversão)?",
+    ],
+    actions:[
+      "Implante roteiro de WhatsApp: acolher, investigar o desejo, só depois falar de investimento e marcar a avaliação.",
+      "Treine a equipe nas respostas para 'está caro' e 'vou pensar' sem desconto.",
+      "Crie cadência de follow-up para quem não fechou: 24h, 3 dias, 7 dias e 21 dias."
+    ],
+    offer:{ title:"Implantação do Processo de Vendas — Vendas Premium",
+      text:"O processo completo, da abertura ao pós-venda: rapport, investigação antes do preço, objeções sem desconto, fechamento com próximo passo marcado e follow-up programado. Com treinamento da equipe para todo mundo conduzir igual.",
+      bullets:["Roteiro de WhatsApp e de avaliação que a equipe inteira segue","Respostas prontas para “está caro” e “vou pensar”","Cadência de follow-up para quem não fechou"] } },
+  { short:"Experiência", name:"4. Experiência e equipe",
+    desc:"A equipe vende o seu preço antes de você abrir a boca. Aqui a gente vê se a experiência confirma — ou desmente — o valor cobrado.",
+    questions:[
+      "A recepção acolhe pelo nome, com olhar e escuta, desde o primeiro contato?",
+      "O ambiente da clínica (cheiro, limpeza, organização) reforça o preço cobrado?",
+      "Sua equipe transmite a mesma segurança e padrão que você transmite?",
+      "Vocês pedem avaliação e depoimento de forma sistemática após o procedimento?",
+      "A experiência faz a paciente querer voltar — e não só o resultado?"
+    ],
+    actions:[
+      "Faça uma auditoria de detalhes: recepção, cheiro, limpeza, pontualidade e linguagem da equipe.",
+      "Padronize o acolhimento: nome, olhar, escuta e explicação de cada etapa.",
+      "Peça depoimento e avaliação de forma sistemática ao fim de cada procedimento."
+    ],
+    offer:{ title:"Cultura e Experiência Premium",
+      text:"Excelência não é comportamento individual, é reflexo coletivo: a equipe espelha a dona, e a paciente espelha as duas. A gente audita os detalhes que derrubam a confiança e padroniza o acolhimento para a experiência confirmar o preço cobrado.",
+      bullets:["Auditoria de detalhes: ambiente, recepção e linguagem da equipe","Acolhimento padronizado, do primeiro contato ao retorno","Depoimentos e avaliações de forma sistemática"] } },
+  { short:"Gestão", name:"5. Gestão, retenção e recorrência",
+    desc:"Paciente que volta vale mais que paciente nova. Aqui a gente vê se a clínica tem sistema — ou se cada mês começa do zero.",
+    questions:[
+      "Você tem CRM ou controle organizado de todas as pacientes e contatos?",
+      "Retornos de manutenção são agendados antes de a paciente sair da clínica?",
+      "Você reativa pacientes que sumiram há 3, 6 ou 12 meses com campanhas próprias?",
+      "Você sabe seu ticket médio e acompanha esse número todo mês?",
+      "Sua agenda tem poucos buracos e cancelamentos são remarcados na hora?",
+    ],
+    actions:[
+      "Organize um CRM simples com todas as pacientes, última visita e próximo retorno.",
+      "Agende o retorno de manutenção antes de a paciente sair da clínica.",
+      "Rode uma reativação mensal de quem sumiu há 3+ meses com mensagem pessoal, não promoção genérica."
+    ],
+    offer:{ title:"CRM, Retornos Programados e Reativação",
+      text:"Parar de começar cada mês do zero. Controle organizado das pacientes, retorno agendado antes de ela sair, reativação de quem sumiu e os números que importam acompanhados toda semana — ticket médio, conversão e recorrência.",
+      bullets:["CRM simples com última visita e próximo retorno","Retorno de manutenção marcado na hora","Reativação mensal de pacientes que sumiram"] } }
+];
+
+var READINGS = {
+  critico:"Hoje a clínica depende de esforço e sorte: sem posicionamento claro, processo de venda e follow-up, cada mês começa do zero — e a promoção vira o único caminho para encher a agenda. A boa notícia: é exatamente aqui que o diagnóstico estratégico mais destrava resultado, porque os vazamentos são grandes e visíveis.",
+  atencao:"A clínica funciona, mas no improviso: algumas áreas seguram o resultado enquanto outras vazam paciente toda semana. Com processo nas áreas mais fracas — principalmente a apontada acima — a mesma demanda que você já tem passa a converter e voltar muito mais.",
+  bom:"Você já tem base de clínica premium. O próximo nível não vem de fazer mais do mesmo, e sim de fechar os vazamentos restantes e transformar processo bom em sistema: previsibilidade de agenda, ticket e recorrência.",
+  excelente:"Padrão premium consolidado: posicionamento, venda e retenção trabalhando juntos. O foco agora é proteger esse padrão, escalar com reconhecimento de marca e não deixar a operação depender só de você."
+};
+
+/* ================= LÓGICA ================= */
+function bandFor(pct){
+  if(pct < 40) return {key:"critico",  label:"🔴 CRÍTICO",  desc:"a clínica está vazando paciente e dinheiro todo mês", color:"#E05252"};
+  if(pct < 60) return {key:"atencao",  label:"🟠 ATENÇÃO",  desc:"funciona no improviso; falta processo", color:"#E8913A"};
+  if(pct < 80) return {key:"bom",      label:"🟡 BOM",      desc:"base sólida, ajustes destravam o próximo nível", color:"#D4AF37"};
+  return           {key:"excelente",label:"🟢 EXCELENTE",desc:"padrão premium; manter e escalar", color:"#4CAF7D"};
+}
+function computeScores(answers){
+  var areaScores = AREAS.map(function(area, ai){
+    var vals = answers.slice(ai*5, ai*5+5).filter(function(v){ return v !== null && v !== undefined; });
+    if(!vals.length) return null;
+    return vals.reduce(function(a,b){return a+b;},0) / vals.length;
+  });
+  var all = answers.filter(function(v){ return v !== null && v !== undefined; });
+  var overall = all.length ? all.reduce(function(a,b){return a+b;},0)/all.length : null;
+  var weakest = 0, strongest = 0;
+  areaScores.forEach(function(s,i){
+    if(s !== null && (areaScores[weakest] === null || s < areaScores[weakest])) weakest = i;
+    if(s !== null && (areaScores[strongest] === null || s > areaScores[strongest])) strongest = i;
+  });
+  var order = areaScores.map(function(s,i){return i;})
+    .sort(function(a,b){ return areaScores[a]-areaScores[b]; });
+  return { areaScores:areaScores, overall:overall, weakest:weakest, strongest:strongest, order:order };
+}
+function fmt(n){ return n.toFixed(1).replace(".", ","); }
+
+/* ================= ESTADO / UI ================= */
+var state = { clinic:"", owner:"", answers:new Array(25).fill(null), area:0 };
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function answeredCount(){ return state.answers.filter(function(v){return v!==null;}).length; }
+function updateProgress(){
+  var n = answeredCount();
+  $("progress-bar").style.width = (n/25*100) + "%";
+  $("progress-pct").textContent = n + " de 25 respondidas";
+  $("step-label").textContent = "Área " + (state.area+1) + " de 5 — " + AREAS[state.area].short;
+  var dots = $("dots"); dots.innerHTML = "";
+  AREAS.forEach(function(_, i){
+    var d = document.createElement("div");
+    var complete = state.answers.slice(i*5, i*5+5).every(function(v){return v!==null;});
+    d.className = "dot" + (i === state.area ? " now" : (complete ? " done" : ""));
+    dots.appendChild(d);
+  });
+}
+function renderArea(){
+  var area = AREAS[state.area];
+  $("area-title").textContent = area.name;
+  $("area-desc").textContent = area.desc;
+  $("warn").textContent = "";
+  var box = $("questions"); box.innerHTML = "";
+  area.questions.forEach(function(q, qi){
+    var idx = state.area*5 + qi;
+    var div = document.createElement("div");
+    div.className = "q"; div.id = "q-" + idx;
+    var p = document.createElement("p"); p.className = "qtext";
+    p.innerHTML = '<span class="qnum">' + (idx+1) + '.</span>';
+    p.appendChild(document.createTextNode(q));
+    div.appendChild(p);
+    var scale = document.createElement("div"); scale.className = "scale";
+    for(var v = 0; v <= 5; v++){
+      (function(val){
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = val;
+        b.setAttribute("aria-label", "Nota " + val);
+        if(state.answers[idx] === val) b.classList.add("sel");
+        b.addEventListener("click", function(){
+          state.answers[idx] = val;
+          div.classList.remove("missing");
+          scale.querySelectorAll("button").forEach(function(x){ x.classList.remove("sel"); });
+          b.classList.add("sel");
+          $("warn").textContent = "";
+          updateProgress(); renderPartial();
+        });
+        scale.appendChild(b);
+      })(v);
+    }
+    div.appendChild(scale);
+    var ends = document.createElement("div"); ends.className = "scale-ends";
+    ends.innerHTML = "<span>0 — não existe / nunca</span><span>2 — às vezes, no improviso</span><span>5 — sempre, excelente</span>";
+    div.appendChild(ends);
+    box.appendChild(div);
+  });
+  $("btn-prev").textContent = state.area === 0 ? "← Início" : "← Voltar";
+  $("btn-next").textContent = state.area === 4 ? "Ver meu resultado ✦" : "Avançar →";
+  updateProgress(); renderPartial();
+}
+function renderPartial(){
+  var vals = state.answers.slice(state.area*5, state.area*5+5);
+  var done = vals.filter(function(v){return v!==null;});
+  var el = $("area-partial");
+  if(done.length === 5){
+    var avg = done.reduce(function(a,b){return a+b;},0)/5;
+    var band = bandFor(avg*20);
+    el.innerHTML = "Nota desta área: <b>" + fmt(avg) + " / 5</b> &nbsp;•&nbsp; " + band.label + " — " + band.desc;
+  } else {
+    el.textContent = "Faltam " + (5-done.length) + " pergunta(s) nesta área para fechar a nota dela.";
+  }
+}
+function missingInArea(){
+  var out = [];
+  for(var i = 0; i < 5; i++){
+    var idx = state.area*5 + i;
+    if(state.answers[idx] === null) out.push(idx);
+  }
+  return out;
+}
+
+/* ================= RADAR SVG (sem biblioteca) ================= */
+function radarSVG(scores){
+  var cx = 190, cy = 175, R = 118, n = scores.length;
+  function pt(i, frac){
+    var ang = -Math.PI/2 + i * 2*Math.PI/n;
+    return [cx + R*frac*Math.cos(ang), cy + R*frac*Math.sin(ang)];
+  }
+  function poly(frac){
+    return scores.map(function(_,i){ return pt(i,frac).map(function(v){return v.toFixed(1);}).join(","); }).join(" ");
+  }
+  var s = '<svg viewBox="0 0 380 350" role="img" aria-label="Gráfico de radar das 5 áreas">';
+  [1,.75,.5,.25].forEach(function(f){
+    s += '<polygon points="' + poly(f) + '" fill="none" stroke="rgba(197,162,91,.35)" stroke-width="1"/>';
+  });
+  scores.forEach(function(_,i){
+    var p = pt(i,1);
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="rgba(197,162,91,.35)"/>';
+  });
+  var dataPts = scores.map(function(sc,i){ return pt(i, Math.max(sc,0)/5); });
+  s += '<polygon points="' + dataPts.map(function(p){return p.map(function(v){return v.toFixed(1);}).join(",");}).join(" ") +
+       '" fill="rgba(212,175,55,.28)" stroke="#D4AF37" stroke-width="2.5" stroke-linejoin="round"/>';
+  dataPts.forEach(function(p){
+    s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5" fill="#C5A25B" stroke="#010206" stroke-width="1.5"/>';
+  });
+  scores.forEach(function(sc,i){
+    var lp = pt(i, 1.22);
+    var anchor = Math.abs(lp[0]-cx) < 24 ? "middle" : (lp[0] > cx ? "start" : "end");
+    s += '<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]-4).toFixed(1)+'" fill="#F4EFE6" font-size="13.5" font-weight="600" text-anchor="'+anchor+'">' + AREAS[i].short + '</text>';
+    s += '<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+13).toFixed(1)+'" fill="#D4AF37" font-size="13" font-weight="700" text-anchor="'+anchor+'">' + fmt(sc) + '</text>';
+  });
+  s += "</svg>";
+  return s;
+}
+
+/* ================= RESULTADO ================= */
+function summaryText(r){
+  var lines = [];
+  lines.push("R-X MÉTODO EFEITO PREMIUM — RESUMO");
+  lines.push("Clínica: " + (state.clinic || "—"));
+  if(state.owner) lines.push("Responsável: " + state.owner);
+  lines.push("Nota geral: " + fmt(r.overall) + " / 5 (" + Math.round(r.overall*20) + "%) — " + bandFor(r.overall*20).label);
+  AREAS.forEach(function(a,i){ lines.push("- " + a.name + ": " + fmt(r.areaScores[i]) + " / 5"); });
+  lines.push("Maior vazamento: " + AREAS[r.weakest].name + " (" + fmt(r.areaScores[r.weakest]) + ")");
+  lines.push("Ponto mais forte: " + AREAS[r.strongest].name + " (" + fmt(r.areaScores[r.strongest]) + ")");
+  lines.push("Solução recomendada: " + AREAS[r.weakest].offer.title);
+  lines.push("");
+  lines.push(JSON.stringify({
+    clinica: state.clinic, responsavel: state.owner,
+    nota_geral: Number(r.overall.toFixed(2)),
+    areas: AREAS.map(function(a,i){ return { area:a.name, nota:Number(r.areaScores[i].toFixed(2)) }; }),
+    maior_vazamento: AREAS[r.weakest].name,
+    respostas: state.answers
+  }));
+  return lines.join("\n");
+}
+
+/* ================= ENVIO PARA O CRM (Google Sheets via Apps Script) ================= */
+function buildCrmPayload(r){
+  var pct = Math.round(r.overall*20);
+  return {
+    token: CRM_TOKEN,
+    dataHora: new Date().toISOString(),
+    clinica: state.clinic,
+    responsavel: state.owner,
+    contato: "",
+    notasAreas: {
+      posicionamento: Number(r.areaScores[0].toFixed(2)),
+      marketing:      Number(r.areaScores[1].toFixed(2)),
+      vendas:         Number(r.areaScores[2].toFixed(2)),
+      experiencia:    Number(r.areaScores[3].toFixed(2)),
+      gestao:         Number(r.areaScores[4].toFixed(2))
+    },
+    notaGeral: Number(r.overall.toFixed(2)),
+    notaGeralPct: pct,
+    faixa: bandFor(pct).label,
+    maiorVazamento: AREAS[r.weakest].name,
+    pontoForte: AREAS[r.strongest].name,
+    ofertaRecomendada: AREAS[r.weakest].offer.title,
+    respostas: state.answers.slice()
+  };
+}
+function sendToCrm(r){
+  var status = $("crm-status");
+  if(!CRM_ENDPOINT){ if(status) status.textContent = ""; return; }
+  /* não reenvia o mesmo resultado se a tela for redesenhada;
+     se as respostas mudarem (revisar), envia de novo */
+  var signature = state.clinic + "|" + state.answers.join(",");
+  if(state.crmSentSignature === signature){
+    if(status) status.textContent = "Respostas registradas ✓";
+    return;
+  }
+  if(status) status.textContent = "Registrando respostas…";
+  /* text/plain + no-cors: técnica padrão p/ Apps Script sem erro de CORS.
+     A resposta volta opaca, então "sucesso" aqui = envio entregue à rede;
+     a conferência final é a linha aparecendo na planilha CRM. */
+  fetch(CRM_ENDPOINT, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(buildCrmPayload(r))
+  }).then(function(){
+    state.crmSentSignature = signature;
+    if(status) status.textContent = "Respostas registradas ✓";
+  }).catch(function(){
+    if(status) status.textContent = "Não consegui registrar agora (sem internet?) — use o botão Copiar resumo.";
+  });
+}
+function renderResult(){
+  var r = computeScores(state.answers);
+  var pct = Math.round(r.overall*20);
+  var band = bandFor(pct);
+  $("res-clinic").textContent = state.clinic || "Sua clínica";
+  $("res-owner").textContent = state.owner ? "Responsável: " + state.owner : "";
+  $("res-score").textContent = fmt(r.overall);
+  $("res-pct").textContent = pct + "% do padrão premium";
+  var pill = $("res-pill");
+  pill.className = "pill " + band.key;
+  pill.textContent = band.label + " — " + band.desc;
+  $("radar").innerHTML = radarSVG(r.areaScores);
+  var bars = $("bars"); bars.innerHTML = "";
+  AREAS.forEach(function(a,i){
+    var sc = r.areaScores[i], b = bandFor(sc*20);
+    var row = document.createElement("div"); row.className = "bar-row";
+    row.innerHTML = '<div class="bar-label"><span>' + a.name + '</span><b style="color:' + b.color + '">' + fmt(sc) + ' / 5</b></div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + (sc*20) + '%;background:' + b.color + '"></div></div>';
+    bars.appendChild(row);
+  });
+  $("res-leak").textContent = AREAS[r.weakest].name + " — " + fmt(r.areaScores[r.weakest]) + " / 5";
+  $("res-leak-note").textContent = "É aqui que a clínica mais perde paciente e dinheiro hoje. É também onde o retorno aparece mais rápido quando o processo entra.";
+  $("res-strong").textContent = AREAS[r.strongest].name + " — " + fmt(r.areaScores[r.strongest]) + " / 5";
+  $("res-strong-note").textContent = "Base para apoiar o resto: o que já funciona aqui sustenta a clínica enquanto a gente fecha o vazamento.";
+  $("res-reading").textContent = READINGS[band.key];
+
+  /* oferta principal (área mais fraca) + secundária se a 2ª mais fraca estiver abaixo de 3 */
+  var offers = $("offers"); offers.innerHTML = "";
+  function offerCard(ai, main){
+    var o = AREAS[ai].offer;
+    var card = document.createElement("div");
+    card.className = "card offer" + (main ? "" : " secondary");
+    card.innerHTML =
+      '<div class="tag">' + (main ? "A solução para o seu maior vazamento" : "E logo em seguida") + '</div>' +
+      "<h3>" + o.title + "</h3><p>" + o.text + "</p><ul>" +
+      o.bullets.map(function(b){ return "<li>" + b + "</li>"; }).join("") + "</ul>";
+    return card;
+  }
+  offers.appendChild(offerCard(r.weakest, true));
+  var second = r.order[1];
+  if(second !== undefined && r.areaScores[second] < 3) offers.appendChild(offerCard(second, false));
+
+  var ol = $("res-actions"); ol.innerHTML = "";
+  AREAS[r.weakest].actions.forEach(function(a){
+    var li = document.createElement("li"); li.textContent = a; ol.appendChild(li);
+  });
+
+  var msg = "Olá, Wander! Sou " + (state.owner || "responsável") + ", da " + (state.clinic || "minha clínica") +
+    ". Fiz o R-X Método Efeito Premium: nota geral " + fmt(r.overall) + " / 5, e meu maior vazamento é " +
+    AREAS[r.weakest].short.toLowerCase() + " (" + fmt(r.areaScores[r.weakest]) + " / 5). " +
+    "Quero agendar o diagnóstico estratégico gratuito de 30 minutos.";
+  $("btn-whats").href = "https://wa.me/5561996627541?text=" + encodeURIComponent(msg);
+
+  $("btn-copy").onclick = function(){
+    var text = summaryText(r);
+    function done(){ toast("Resumo copiado — é só colar e me mandar."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast("Não consegui copiar automaticamente neste aparelho."); }
+      document.body.removeChild(ta);
+    }
+  };
+  show("screen-result");
+  sendToCrm(r);
+}
+
+/* ================= EVENTOS ================= */
+function init(){
+  $("btn-start").addEventListener("click", function(){
+    state.clinic = $("clinic").value.trim();
+    state.owner = $("owner").value.trim();
+    state.area = 0;
+    show("screen-quiz"); renderArea();
+  });
+  $("btn-next").addEventListener("click", function(){
+    var missing = missingInArea();
+    if(missing.length){
+      missing.forEach(function(idx){ $("q-" + idx).classList.add("missing"); });
+      $("warn").textContent = "Faltam " + missing.length + " pergunta(s) nesta área — o resultado só é honesto com todas respondidas.";
+      $("q-" + missing[0]).scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    if(state.area < 4){ state.area++; renderArea(); window.scrollTo({top:0, behavior:"smooth"}); }
+    else renderResult();
+  });
+  $("btn-prev").addEventListener("click", function(){
+    if(state.area === 0){ show("screen-start"); }
+    else { state.area--; renderArea(); window.scrollTo({top:0, behavior:"smooth"}); }
+  });
+  $("btn-print").addEventListener("click", function(){ window.print(); });
+  $("btn-review").addEventListener("click", function(){
+    state.area = 0; show("screen-quiz"); renderArea();
+  });
+  $("btn-new").addEventListener("click", function(){
+    if(!confirm("Começar um novo R-X? As respostas atuais serão apagadas.")) return;
+    state = { clinic:"", owner:"", answers:new Array(25).fill(null), area:0 };
+    $("clinic").value = ""; $("owner").value = "";
+    show("screen-start");
+  });
+  ["clinic","owner"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){
+      if(e.key === "Enter") $("btn-start").click();
+    });
+  });
+}
+if(typeof document !== "undefined") init();
+if(typeof module !== "undefined" && module.exports){
+  module.exports = { AREAS:AREAS, bandFor:bandFor, computeScores:computeScores, radarSVG:radarSVG, buildCrmPayload:buildCrmPayload, CRM_TOKEN:CRM_TOKEN, CRM_ENDPOINT:CRM_ENDPOINT, _setState:function(s){ state = s; } };
+}
+</script>
+</body>
+</html>
